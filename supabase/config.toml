@@ -1,0 +1,2 @@
+[functions.animeverse-welcome]
+verify_jwt = false

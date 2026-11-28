@@ -1,0 +1,462 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #2d0057 0%, #1a0038 25%, #3d0075 50%, #1a0038 75%, #4a0066 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0f0025;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #7c3aed, #c026d3);
+    border-radius: 3px;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #e879f9, #a855f7, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 20px rgba(167, 139, 250, 0.4), 0 0 40px rgba(167, 139, 250, 0.2);
+  }
+
+  .glow-magenta {
+    box-shadow: 0 0 20px rgba(236, 72, 153, 0.4), 0 0 40px rgba(236, 72, 153, 0.2);
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .anime-title-shadow {
+    text-shadow: 0 0 40px rgba(168, 85, 247, 0.8), 0 0 80px rgba(168, 85, 247, 0.4), 2px 2px 0 rgba(0,0,0,0.5);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #7c3aed, #c026d3);
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #6d28d9, #a21caf);
+    box-shadow: 0 0 25px rgba(167, 139, 250, 0.5), 0 0 50px rgba(192, 38, 211, 0.3);
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(167, 139, 250, 0.4);
+    transition: all 0.3s ease;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(167, 139, 250, 0.15);
+    border-color: rgba(167, 139, 250, 0.8);
+    box-shadow: 0 0 20px rgba(167, 139, 250, 0.3);
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  .card-hover {
+    transition: all 0.3s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(126, 34, 206, 0.4);
+  }
+
+  .nav-link {
+    transition: all 0.2s ease;
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #a855f7, #e879f9);
+    transition: width 0.3s ease;
+    border-radius: 1px;
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    width: 100%;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    color: #e879f9;
+  }
+}
+
+
+/* ── AnimeVerse live-artwork cinematic blending ───────────────────────────── */
+.anime-hero {
+  isolation: isolate;
+  min-height: 580px;
+  max-height: 680px;
+  border: 1px solid rgba(192, 132, 255, .14);
+  background: #0a001a;
+  box-shadow: 0 22px 80px rgba(12, 0, 30, .24);
+}
+.anime-hero__ambient-bg { z-index: -4; }
+.anime-hero__art {
+  z-index: -3;
+  width: 72%;
+  object-position: center right;
+  filter: saturate(1.08) contrast(1.04);
+  /* Fade the anime key visual into the text side and lower edge. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.18) 13%, rgba(0,0,0,.92) 39%, #000 75%),
+    linear-gradient(180deg, rgba(0,0,0,.65) 0%, #000 12%, #000 82%, rgba(0,0,0,.25) 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.18) 13%, rgba(0,0,0,.92) 39%, #000 75%),
+    linear-gradient(180deg, rgba(0,0,0,.65) 0%, #000 12%, #000 82%, rgba(0,0,0,.25) 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.anime-hero__blend {
+  z-index: -2;
+  background:
+    linear-gradient(90deg, #0a001a 0%, rgba(10,0,26,.98) 21%, rgba(10,0,26,.78) 38%, rgba(10,0,26,.16) 67%, transparent 100%),
+    linear-gradient(0deg, rgba(10,0,26,.82) 0%, transparent 24%, rgba(10,0,26,.06) 80%, rgba(10,0,26,.25) 100%),
+    radial-gradient(ellipse at 78% 55%, rgba(155,60,255,.13), transparent 48%);
+}
+.anime-hero__title {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-shadow: 0 5px 32px rgba(0,0,0,.35);
+}
+@media (max-width: 768px) {
+  .anime-hero { min-height: 650px; max-height: none; }
+  .anime-hero__art {
+    width: 100%;
+    opacity: .62;
+    object-position: 62% center;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.7) 40%, transparent 78%);
+    mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.7) 40%, transparent 78%);
+    -webkit-mask-composite: source-over;
+    mask-composite: add;
+  }
+  .anime-hero__blend {
+    background: linear-gradient(180deg, rgba(10,0,26,.1) 0%, rgba(10,0,26,.4) 32%, #0a001a 72%, #0a001a 100%);
+  }
+}
+
+
+/* ── Hero artwork framing refinement (avoid oversized/cropped characters) ── */
+.anime-hero__art {
+  /* Keep the complete key visual in frame rather than zoom-cropping it. */
+  top: 4% !important;
+  right: 1.5% !important;
+  bottom: auto !important;
+  width: 68% !important;
+  height: 92% !important;
+  object-fit: contain !important;
+  object-position: right center !important;
+  transform-origin: right center;
+  filter: saturate(1.04) contrast(1.02);
+  opacity: .96;
+  /* Blend only the left and lower edges; don't fade the character itself. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.25) 10%, #000 32%, #000 100%),
+    linear-gradient(180deg, rgba(0,0,0,.15) 0%, #000 8%, #000 92%, rgba(0,0,0,.18) 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.25) 10%, #000 32%, #000 100%),
+    linear-gradient(180deg, rgba(0,0,0,.15) 0%, #000 8%, #000 92%, rgba(0,0,0,.18) 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+@media (max-width: 768px) {
+  .anime-hero__art {
+    top: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    width: 100% !important;
+    height: 72% !important;
+    object-fit: contain !important;
+    object-position: center top !important;
+    opacity: .82;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.85) 60%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.85) 60%, transparent 100%);
+    -webkit-mask-composite: source-over;
+    mask-composite: add;
+  }
+}
+
+
+/* ── Uniform hero carousel layout: identical copy/image zones on every slide ── */
+.anime-hero {
+  min-height: 610px !important;
+  height: clamp(570px, 44vw, 690px);
+  max-height: 690px !important;
+}
+.anime-hero__copy {
+  width: min(43%, 535px) !important;
+  max-width: 535px !important;
+  min-width: 0;
+  align-items: flex-start;
+  text-align: left;
+  gap: 15px !important;
+}
+.anime-hero__title {
+  width: 100%;
+  height: 4.05em;
+  min-height: 4.05em;
+  max-height: 4.05em;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: clamp(2.65rem, 4.35vw, 4.9rem) !important;
+  line-height: .96 !important;
+  letter-spacing: -.045em !important;
+  text-align: left;
+}
+.anime-hero__copy > p {
+  width: 100%;
+  min-height: 5.3em;
+  max-height: 5.3em;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  text-align: left;
+}
+.anime-hero__copy > div {
+  text-align: left;
+}
+.anime-hero__art {
+  width: 66% !important;
+  height: 100% !important;
+  top: 0 !important;
+  right: 0 !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  transform: none !important;
+}
+.anime-hero__blend {
+  background:
+    linear-gradient(90deg, #0a001a 0%, rgba(10,0,26,.98) 26%, rgba(10,0,26,.82) 42%, rgba(10,0,26,.18) 69%, transparent 100%),
+    linear-gradient(0deg, rgba(10,0,26,.85) 0%, transparent 25%, rgba(10,0,26,.12) 100%);
+}
+@media (max-width: 900px) {
+  .anime-hero { height: auto; min-height: 680px !important; max-height: none !important; }
+  .anime-hero__copy {
+    width: 100% !important;
+    max-width: 560px !important;
+    gap: 13px !important;
+  }
+  .anime-hero__title {
+    font-size: clamp(2.6rem, 8vw, 4.25rem) !important;
+    height: 3.9em;
+    min-height: 3.9em;
+    max-height: 3.9em;
+  }
+  .anime-hero__art {
+    width: 100% !important;
+    height: 62% !important;
+    object-fit: cover !important;
+    object-position: center 25% !important;
+    opacity: .56;
+  }
+  .anime-hero__blend {
+    background: linear-gradient(180deg, rgba(10,0,26,.12) 0%, rgba(10,0,26,.55) 36%, #0a001a 70%, #0a001a 100%);
+  }
+}
+@media (max-width: 480px) {
+  .anime-hero__title {
+    font-size: clamp(2.25rem, 10vw, 3.1rem) !important;
+  }
+}
+
+
+/* ── Emergency carousel title correction: prevent giant titles clipping ── */
+.anime-hero__copy {
+  flex: 0 0 auto !important;
+  width: min(43%, 510px) !important;
+}
+.anime-hero__title {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 3 !important;
+  line-clamp: 3;
+  height: 3.05em !important;
+  min-height: 3.05em !important;
+  max-height: 3.05em !important;
+  flex: 0 0 3.05em !important;
+  font-size: clamp(2.25rem, 3.8vw, 4.15rem) !important;
+  line-height: 1.01 !important;
+  letter-spacing: -.04em !important;
+  overflow: hidden !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  text-wrap: pretty;
+}
+@media (max-width: 900px) {
+  .anime-hero__copy {
+    width: 100% !important;
+    max-width: 540px !important;
+    flex-basis: auto !important;
+  }
+  .anime-hero__title {
+    font-size: clamp(2rem, 7.2vw, 3.35rem) !important;
+    height: 3.05em !important;
+    min-height: 3.05em !important;
+    max-height: 3.05em !important;
+    flex-basis: 3.05em !important;
+    line-height: 1.01 !important;
+  }
+}
+@media (max-width: 520px) {
+  .anime-hero__copy {
+    max-width: 100% !important;
+  }
+  .anime-hero__title {
+    font-size: clamp(1.85rem, 8.4vw, 2.65rem) !important;
+    letter-spacing: -.035em !important;
+  }
+}
+
+
+/* AnimeVerse Store — cinematic, responsive storefront */
+.store-page { color:#f8f5ff; }
+.store-hero { background:linear-gradient(118deg,rgba(16,5,34,.98) 0%,rgba(30,8,55,.94) 48%,rgba(15,5,30,.94) 100%); box-shadow:0 28px 90px rgba(0,0,0,.25); }
+.store-hero-glow { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 80% 20%,rgba(192,38,211,.22),transparent 38%),radial-gradient(ellipse at 15% 100%,rgba(124,58,237,.2),transparent 45%); }
+.store-feature-grid { min-height:300px; display:grid; grid-template-columns:1.15fr .85fr; grid-template-rows:1fr 1fr; gap:12px; position:relative; }
+.store-feature-card { min-width:0; position:relative; overflow:hidden; border:1px solid rgba(255,255,255,.12); border-radius:20px; background:#201036; }
+.store-feature-card--large { grid-row:span 2; }
+.store-feature-card img { width:100%; height:100%; object-fit:cover; transition:transform .6s; filter:saturate(.85); }
+.store-feature-card:hover img { transform:scale(1.06); }
+.store-feature-card:after { content:""; position:absolute; inset:0; background:linear-gradient(0deg,rgba(8,2,20,.85),transparent 65%); }
+.store-feature-card span { position:absolute; z-index:1; bottom:13px; left:15px; font-size:10px; font-weight:900; letter-spacing:.16em; color:#fff; }
+.store-feature-stamp { position:absolute; right:-10px; top:-12px; display:flex; align-items:center; gap:8px; padding:9px 13px; border-radius:14px; background:linear-gradient(135deg,#c026d3,#7c3aed); box-shadow:0 12px 32px #4c1d9580; transform:rotate(4deg); }
+.store-feature-stamp span { font-weight:1000; font-size:22px; letter-spacing:-.08em; }
+.store-feature-stamp small { font-size:8px; line-height:1.15; font-weight:900; letter-spacing:.13em; }
+.store-trust-strip > div { backdrop-filter:blur(10px); }
+.store-toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.store-search { flex:1; min-width:min(100%,260px); max-width:540px; display:flex; align-items:center; gap:11px; padding:13px 15px; border:1px solid rgba(255,255,255,.1); border-radius:14px; background:rgba(255,255,255,.035); transition:border .2s,background .2s; }
+.store-search:focus-within { border-color:rgba(217,70,239,.55); background:rgba(255,255,255,.06); }
+.store-search input { width:100%; outline:none; background:transparent; color:#fff; font-size:13px; }
+.store-search input::placeholder { color:rgba(255,255,255,.35); }
+.store-search button { color:rgba(255,255,255,.55); }
+.store-sort { position:relative; display:flex; align-items:center; gap:9px; padding:11px 13px; border:1px solid rgba(255,255,255,.1); border-radius:13px; color:rgba(255,255,255,.5); background:rgba(255,255,255,.035); font-size:12px; }
+.store-sort select { appearance:none; outline:none; cursor:pointer; color:#eee7ff; background:transparent; padding-right:13px; }
+.store-sort option { color:#1a0929; }
+.store-filter-toggle { display:inline-flex; align-items:center; gap:7px; padding:11px 13px; border:1px solid rgba(255,255,255,.12); border-radius:12px; color:#eee; font-size:12px; }
+.store-categories { display:flex; flex-wrap:wrap; gap:9px; margin-bottom:22px; }
+.store-categories button { display:inline-flex; align-items:center; gap:9px; padding:9px 15px; border:1px solid rgba(255,255,255,.09); border-radius:999px; background:rgba(255,255,255,.035); color:rgba(255,255,255,.6); font-size:12px; font-weight:650; transition:all .2s; }
+.store-categories button:hover { color:white; border-color:rgba(217,70,239,.35); }
+.store-categories button.active { color:#fff; border-color:rgba(217,70,239,.55); background:linear-gradient(110deg,rgba(168,85,247,.25),rgba(217,70,239,.16)); box-shadow:inset 0 0 18px rgba(192,38,211,.08); }
+.store-categories button span { padding:2px 6px; border-radius:999px; background:rgba(255,255,255,.12); font-size:10px; }
+.store-product-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
+.store-product-card { min-width:0; overflow:hidden; border:1px solid rgba(255,255,255,.09); border-radius:21px; background:linear-gradient(155deg,rgba(31,13,51,.8),rgba(14,5,27,.92)); transition:transform .25s,border-color .25s,box-shadow .25s; }
+.store-product-card:hover { transform:translateY(-5px); border-color:rgba(192,132,255,.32); box-shadow:0 18px 48px rgba(0,0,0,.28),0 0 24px rgba(168,85,247,.07); }
+.store-product-image { position:relative; height:230px; overflow:hidden; background:linear-gradient(135deg,#26113d,#10071e); }
+.store-product-image img { width:100%; height:100%; object-fit:cover; transition:transform .55s; filter:saturate(.88); }
+.store-product-card:hover .store-product-image img { transform:scale(1.055); }
+.store-product-image-shade { position:absolute; inset:35% 0 0; background:linear-gradient(0deg,rgba(12,3,24,.72),transparent); pointer-events:none; }
+.store-product-badge { position:absolute; top:12px; left:12px; padding:6px 9px; border-radius:8px; background:rgba(18,7,34,.82); border:1px solid rgba(255,255,255,.14); color:#f3d8ff; font-size:9px; font-weight:850; letter-spacing:.04em; backdrop-filter:blur(8px); }
+.store-wishlist { position:absolute; top:11px; right:11px; display:grid; place-items:center; width:34px; height:34px; border:1px solid rgba(255,255,255,.16); border-radius:50%; color:#fff; background:rgba(15,5,30,.7); backdrop-filter:blur(8px); transition:all .2s; }
+.store-wishlist:hover,.store-wishlist.is-liked { color:#fb7185; background:rgba(244,63,94,.15); border-color:rgba(251,113,133,.45); }
+.store-product-category { position:absolute; bottom:11px; left:12px; padding:5px 9px; border-radius:7px; color:#fff; background:rgba(10,3,22,.58); font-size:9px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+.store-product-info { padding:15px; }
+.store-product-anime { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#d8a8ff; font-size:10px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+.store-product-info h3 { margin-top:6px; min-height:42px; color:#fff; font-size:14px; font-weight:800; line-height:1.45; }
+.store-product-desc { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; min-height:36px; margin-top:5px; color:rgba(255,255,255,.42); font-size:11px; line-height:1.65; }
+.store-product-meta { display:flex; align-items:center; justify-content:space-between; gap:7px; margin-top:15px; padding-top:12px; border-top:1px solid rgba(255,255,255,.07); }
+.store-product-meta > span { display:flex; align-items:center; gap:4px; color:rgba(255,255,255,.7); font-size:11px; white-space:nowrap; }
+.store-product-meta small { color:rgba(255,255,255,.32); font-size:9px; }
+.store-product-meta strong { color:#fff; font-size:14px; white-space:nowrap; }
+.store-product-meta strong small { display:block; text-align:right; font-weight:500; }
+.store-product-actions { display:flex; gap:8px; margin-top:13px; }
+.store-add-button { display:inline-flex; align-items:center; gap:8px; flex:1; padding:10px 12px; border:1px solid rgba(217,70,239,.22); border-radius:11px; background:linear-gradient(110deg,#7c3aed,#c026d3); color:#fff; font-size:11px; font-weight:800; transition:filter .2s,transform .2s; }
+.store-add-button:hover { filter:brightness(1.12); transform:translateY(-1px); }
+.store-external-button { display:grid; place-items:center; width:39px; border:1px solid rgba(255,255,255,.1); border-radius:11px; color:rgba(255,255,255,.7); transition:all .2s; }
+.store-external-button:hover { color:white; border-color:rgba(192,132,255,.45); background:rgba(168,85,247,.12); }
+.store-empty { display:flex; flex-direction:column; align-items:center; padding:65px 20px; border:1px dashed rgba(255,255,255,.15); border-radius:22px; text-align:center; }
+.store-empty h3 { margin-top:13px; font-weight:800; font-size:20px; }
+.store-empty p { margin-top:6px; color:rgba(255,255,255,.45); font-size:13px; }
+.store-empty button,.store-cart-empty button { margin-top:17px; border-radius:11px; padding:10px 15px; background:rgba(168,85,247,.18); color:#e9c9ff; font-size:12px; font-weight:750; }
+.store-disclaimer { max-width:920px; color:rgba(255,255,255,.35); font-size:10px; line-height:1.7; }
+.store-toast { position:fixed; z-index:90; bottom:24px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:9px; padding:13px 17px; border:1px solid rgba(192,132,255,.28); border-radius:14px; background:rgba(20,7,38,.94); color:#f7eaff; font-size:12px; font-weight:700; box-shadow:0 15px 50px rgba(0,0,0,.4); backdrop-filter:blur(15px); }
+.store-cart-backdrop { position:fixed; z-index:100; inset:0; width:100%; height:100%; background:rgba(4,1,12,.72); backdrop-filter:blur(5px); }
+.store-cart-drawer { position:fixed; z-index:101; top:0; right:0; display:flex; flex-direction:column; width:min(460px,100vw); height:100dvh; padding:25px; border-left:1px solid rgba(192,132,255,.2); background:linear-gradient(160deg,#1b0a2c,#0c0418 70%); box-shadow:-30px 0 90px rgba(0,0,0,.35); }
+.store-cart-items { flex:1; overflow-y:auto; padding:20px 0; }
+.store-cart-line { display:flex; align-items:flex-start; gap:12px; padding:13px 0; border-bottom:1px solid rgba(255,255,255,.07); }
+.store-cart-line img { width:68px; height:78px; object-fit:cover; border-radius:11px; background:#251039; }
+.store-cart-line h3 { color:#fff; font-size:12px; font-weight:800; line-height:1.45; }
+.store-cart-line p { margin-top:5px; color:rgba(255,255,255,.45); font-size:11px; }
+.store-quantity { display:inline-flex; align-items:center; gap:12px; margin-top:9px; padding:5px 8px; border:1px solid rgba(255,255,255,.1); border-radius:8px; font-size:11px; }
+.store-quantity button { color:rgba(255,255,255,.65); }
+.store-cart-footer { padding-top:17px; border-top:1px solid rgba(255,255,255,.1); }
+.store-cart-footer p { margin:8px 0 15px; color:rgba(255,255,255,.35); font-size:10px; line-height:1.6; }
+.store-cart-empty { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+.store-cart-empty h3 { margin-top:15px; color:#fff; font-size:20px; font-weight:850; }
+.store-cart-empty p { margin-top:7px; color:rgba(255,255,255,.45); font-size:12px; }
+@media(max-width:1100px) { .store-product-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } .store-feature-grid { min-height:260px; } }
+@media(max-width:760px) {
+ .store-product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+ .store-feature-grid { min-height:250px; }
+ .store-product-image { height:190px; }
+ .store-product-info { padding:12px; }
+ .store-product-info h3 { font-size:12px; min-height:35px; }
+ .store-product-desc { font-size:10px; }
+ .store-product-meta { align-items:flex-start; flex-direction:column; }
+ .store-product-meta strong small { display:inline; }
+ .store-categories { display:none; }
+ .store-categories.is-open { display:flex; }
+ .store-hero { padding:22px; }
+}
+@media(max-width:420px) {
+ .store-product-grid { gap:9px; }
+ .store-product-image { height:155px; }
+ .store-product-info { padding:10px; }
+ .store-product-meta strong { font-size:12px; }
+ .store-add-button { padding:9px 8px; font-size:10px; }
+ .store-feature-grid { gap:8px; min-height:210px; }
+ .store-feature-card { border-radius:14px; }
+}
+
+
+/* Artwork-first Store: show actual series poster/key-visual art instead of generic stock photography. */
+.store-product-image { height:270px; background:radial-gradient(ellipse at 50% 35%,rgba(139,92,246,.18),transparent 58%),linear-gradient(145deg,#1e1034,#0c0618); }
+.store-product-image img { object-fit:contain; object-position:center center; padding:8px 0 4px; }
+.store-product-image-shade { inset:52% 0 0; background:linear-gradient(0deg,rgba(9,3,20,.88),rgba(9,3,20,.12) 62%,transparent); }
+.store-feature-card img { object-fit:cover; object-position:center 22%; }
+.store-product-card:hover .store-product-image img { transform:scale(1.025); }
+@media(max-width:760px) { .store-product-image { height:220px; } }
+@media(max-width:420px) { .store-product-image { height:185px; } }

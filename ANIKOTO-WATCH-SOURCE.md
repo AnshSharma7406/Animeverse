@@ -1,0 +1,1 @@
+AniKoto was added as a provider link in each entry-specific “Where to watch” panel. It opens the site's anime catalogue; users can search for the displayed entry title, season/movie format, and year. We intentionally link to the catalogue landing page rather than fabricate a deep-link/search URL for an individual title.
