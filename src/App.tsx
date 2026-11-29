@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
+import { Analytics } from '@vercel/analytics/react';
 
 // Layout components
 import Navbar from './components/Navbar';
@@ -90,6 +91,9 @@ function App() {
 
       {/* Search modal — outside main container for full overlay */}
       <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+      
+      {/* Vercel Web Analytics */}
+      <Analytics />
     </div>
   );
 }
